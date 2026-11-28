@@ -1,0 +1,4 @@
+scenario,perfect_csi,ls_nn,ls_lin,lmmse,neural,neural_gain_vs_best_ls_db,neural_gain_vs_lmmse_db,ls_gap_closed_pct
+tdla_slow,12.59,15.49,16.53,13.41,13.69,1.79,-0.29,62
+tdlc_slow,12.11,16.06,14.83,11.93,12.78,2.05,-0.85,75
+tdlc_fast,10.56,nan,14.33,12.08,12.51,1.82,-0.43,48

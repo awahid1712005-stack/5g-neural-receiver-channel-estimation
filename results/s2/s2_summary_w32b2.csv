@@ -1,0 +1,16 @@
+scenario,receiver,ebno_db_at_10pct_bler,gain_vs_lmmse_db,gap_to_perfect_csi_db
+tdla_slow,perfect_csi,12.59,0.82,0.00
+tdla_slow,ls_nn,15.49,-2.08,2.90
+tdla_slow,ls_lin,16.53,-3.12,3.94
+tdla_slow,lmmse,13.41,0.00,0.82
+tdla_slow,neural,13.69,-0.29,1.11
+tdlc_slow,perfect_csi,12.11,-0.18,0.00
+tdlc_slow,ls_nn,16.06,-4.14,3.96
+tdlc_slow,ls_lin,14.83,-2.90,2.72
+tdlc_slow,lmmse,11.93,0.00,-0.18
+tdlc_slow,neural,12.78,-0.85,0.67
+tdlc_fast,perfect_csi,10.56,1.52,0.00
+tdlc_fast,ls_nn,nan,nan,nan
+tdlc_fast,ls_lin,14.33,-2.25,3.77
+tdlc_fast,lmmse,12.08,0.00,1.52
+tdlc_fast,neural,12.51,-0.43,1.95

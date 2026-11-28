@@ -1,0 +1,13 @@
+scenario,receiver,ebno_db_at_10pct_bler,gap_to_perfect_csi_db
+tdla_slow,perfect_csi,12.59,0.00
+tdla_slow,ls_nn,15.49,2.90
+tdla_slow,ls_lin,16.53,3.94
+tdla_slow,lmmse,13.41,0.82
+tdlc_slow,perfect_csi,12.11,0.00
+tdlc_slow,ls_nn,16.06,3.96
+tdlc_slow,ls_lin,14.83,2.72
+tdlc_slow,lmmse,11.93,-0.18
+tdlc_fast,perfect_csi,10.56,0.00
+tdlc_fast,ls_nn,nan,nan
+tdlc_fast,ls_lin,14.33,3.77
+tdlc_fast,lmmse,12.08,1.52
