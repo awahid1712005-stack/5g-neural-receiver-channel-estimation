@@ -1,6 +1,10 @@
 # Neural Receiver vs. Classical Channel Estimation for 5G NR OFDM
 
-Link-level simulations from my final year project (FYP). The goal is to measure how much
+Link-level simulations from our final year project (FYP) at NUST SEECS (National University
+of Sciences and Technology, School of Electrical Engineering and Computer Science), built with
+my teammates Suha Mariam and Asma Nasir Khalid and supervised by Dr Shehzad Younis. My part
+was the Sionna simulations in this repository: the classical baselines, the neural receiver,
+and the evaluation. The goal is to measure how much
 a small convolutional neural receiver can recover of the performance lost to imperfect
 channel estimation in a 5G New Radio (NR) orthogonal frequency-division multiplexing (OFDM)
 link, and what it costs to run on an embedded GPU (NVIDIA Jetson).
@@ -40,11 +44,21 @@ Energy per bit to noise ratio (Eb/N0, in dB) needed to reach 10% block error rat
 | TDL-C, slow | 12.11 | 16.06 | 14.83 | 11.93 | 12.78 | +2.05 dB | 75% |
 | TDL-C, fast | 10.56 | did not reach 10% | 14.33 | 12.08 | 12.51 | +1.82 dB | 48% |
 
+**How reliable these numbers are.** They come from a reduced run sized for a laptop CPU:
+Eb/N0 points 4 dB apart, a few hundred coded blocks per point for the classical receivers,
+and 4,000 training iterations for the neural receiver (the script's default is 20,000). The
+10% BLER values are interpolated between points 4 dB apart, so differences below about
+0.5 dB are within simulation noise. The clearest sign is the TDL-C slow row, where LMMSE
+(11.93 dB) appears 0.18 dB better than perfect CSI (12.11 dB). That cannot happen
+physically. At 12 dB, LMMSE measured 9.8% BLER and perfect CSI 10.9%, a difference of only
+3 block errors out of 256. A full run with the default settings (2 dB steps, up to
+300 block errors per point) is the next step and will tighten these values.
+
 Main findings:
 
 - The neural receiver beats both LS receivers by about 1.8 to 2.1 dB in every scenario
   and closes 48 to 75% of the gap between LS and perfect CSI.
-- It comes within 0.3 to 0.9 dB of LMMSE. LMMSE here is given the exact channel statistics,
+- It comes within about 0.3 to 0.9 dB of LMMSE. LMMSE here is given the exact channel statistics,
   which a real receiver does not have, so this is the fair upper benchmark.
 - Giving the network the LS estimate as an input matters. Without it, training stalls
   (BMD rate of about 0.12 after 1,000 iterations, against about 0.65 after 250 iterations with it).
